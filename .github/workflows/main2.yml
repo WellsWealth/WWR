@@ -1,9 +1,13 @@
-name: WWR 
+
+name: WWR
 
 on:
   schedule:
     - cron: '0 16 * * *'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   update-stock:
@@ -18,16 +22,16 @@ jobs:
         with:
           python-version: '3.12'
 
-           - name: Install dependencies
+      - name: Install dependencies
         run: |
           pip install yfinance pandas
 
       - name: Run stock updater
         run: python Wells_Wealth_Screener_Preserving_Updater.py
 
-      - name: Commit y push cambios
+      - name: Commit and push changes
         uses: EndBug/add-and-commit@v9
         with:
-          message: "📈 Actualización automática"
+          message: "Refresh stock prices and market caps"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
