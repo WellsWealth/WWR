@@ -18,12 +18,12 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Instalar dependencias
-        run: |
-          pip install yfinance pandas numpy scipy pyarrow
+      - name: Install dependencies
+  run: |
+    pip install yfinance pandas
 
-      - name: Ejecutar script
-        run: python Total_Stock.py
+- name: Run stock updater
+  run: python Wells_Wealth_Screener_Preserving_Updater.py
 
       - name: Commit y push cambios
         uses: EndBug/add-and-commit@v9
